@@ -14,7 +14,7 @@ server. What the user explicitly asks comes before this skill.
 
 Use the Spaces tools when the user names Spaces or a shared space, or asks about something kept there: a shared list
 (groceries, meals, tasks, a log, a trip plan), a note, the cheat sheet or a saved detail ("our usual oat milk", "Noa's
-bedtime", "the Wi-Fi password"), or a person in a shared network ("who introduced me to Edo?"). Also when they ask to
+bedtime", "the recycling day"), or a person in a shared network ("who introduced me to Edo?"). Also when they ask to
 set up something shared, invite someone, undo or restore a change in Spaces, or report a problem with Spaces.
 
 Do not use it for lists or notes that have nothing to do with Spaces, such as a list of failing tests or a note in a
