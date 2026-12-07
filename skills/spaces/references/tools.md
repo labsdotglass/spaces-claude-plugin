@@ -1,6 +1,6 @@
 # Spaces tools
 
-Every tool the Spaces connector offers, grouped by job. The connector's tool descriptions have the full rules.
+Every tool the Spaces server offers, grouped by job. The server's tool descriptions have the full rules.
 
 ## Finding your way
 - `get_my_context`: call first. Who you act for, their spaces (id, name, description, role, `can_change`), how many

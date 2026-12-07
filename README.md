@@ -6,7 +6,8 @@ trip plan, a team's contacts. Each person's own assistant reads and updates the 
 ## What is in this plugin
 
 - **Connector**: the Spaces remote MCP server, `https://mcp.joinspaces.ai/mcp` (in `.mcp.json`). Connect it from the
-  plugin's **Connectors** tab and sign in with Google the first time.
+  plugin's **Connectors** tab and sign in with Google or an email code the first time. Spaces is invite-only for now:
+  without an invite, the connector answers with a link to the waitlist.
 - **Skill** `spaces`: tells Claude when to use Spaces and how (look up the cheat sheet before stating values, check
   people before adding them, read a list's fields before changing items, undo or restore changes, report bugs with
   expected and actual).
@@ -19,6 +20,8 @@ trip plan back to how it was yesterday".
 ## Change the skill
 
 Bump `version` in `.claude-plugin/plugin.json` whenever the skill changes. Installed copies update only when it does.
+The ChatGPT plugin (`plugins/chatgpt-spaces`) packages this same skill folder, so bump its `plugin.json` version too
+before its next ZIP (docs/CHATGPT-PLUGIN.md).
 `apps/mcp/test/claude-plugin-skill.test.ts` fails if `skills/spaces/references/tools.md` misses a tool the server
 registers, or names one it does not.
 

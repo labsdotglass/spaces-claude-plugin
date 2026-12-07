@@ -1,13 +1,14 @@
 ---
 name: spaces
-description: Use the Spaces connector for shared spaces and their lists, notes, cheat sheet, and people. Use when the user names Spaces, a shared space, or data kept in one; not for any list or note.
+description: Use the Glass Labs Spaces (joinspaces.ai) tools for shared lists, notes, a cheat sheet, and people. Use when the user names Spaces or data kept there; not for other lists, notes, or spaces.
 ---
 
 # Spaces
 
-Spaces holds shared lists, notes, a cheat sheet, and people for groups. Several people, each with their own
-assistant, read and change the same data. The Spaces connector's own instructions and tool descriptions are the
-source of truth; this skill adds the order to do things in. If they ever differ, follow the connector.
+Spaces (Glass Labs Spaces, joinspaces.ai) holds shared lists, notes, a cheat sheet, and people for groups. Several
+people, each with their own assistant, read and change the same data. The Spaces server's own instructions and tool
+descriptions are the source of truth; this skill adds the order to do things in. If they ever differ, follow the
+server. What the user explicitly asks comes before this skill.
 
 ## When to use it
 
@@ -17,7 +18,8 @@ bedtime", "the Wi-Fi password"), or a person in a shared network ("who introduce
 set up something shared, invite someone, undo or restore a change in Spaces, or report a problem with Spaces.
 
 Do not use it for lists or notes that have nothing to do with Spaces, such as a list of failing tests or a note in a
-code file.
+code file. Other products also use the word "space" (a workspace, or another app's spaces); use Spaces only when the
+request is about Glass Labs Spaces or data kept there.
 
 ## Always first
 
@@ -42,11 +44,11 @@ code file.
 
 ## Before stating a value or asking: the cheat sheet
 
-Before stating any number, quantity, or detail about an item or topic, including in hypothetical or planning
-questions, look it up with `search_cheat_sheet` and use the saved value. Search before asking the user, too. One topic
-per entry; save short facts with `set_cheat_sheet_entry`, not inside a note. A standing rule for assistants ("always
-ask before deleting") goes in the space's instructions (`set_space_instructions`), and a script's method and limits on
-its card (`set_script`).
+While you work with Spaces: before stating any number, quantity, or detail about an item or topic, including in
+hypothetical or planning questions, look it up with `search_cheat_sheet` and use the saved value. You cannot know
+whether a detail is saved until you search. Search before asking the user, too. One topic per entry; save short facts
+with `set_cheat_sheet_entry`, not inside a note. A standing rule for assistants ("always ask before deleting") goes in
+the space's instructions (`set_space_instructions`), and a script's method and limits on its card (`set_script`).
 
 ## People
 
@@ -68,6 +70,7 @@ the user. If `create_person` returns `possible_duplicates`, tell the user. Recor
   journals) use table. Do not set status unless the user wants items ticked, and only when `has_status_field` is true.
 - To show a list, call `show_list_items`. If your host shows the card, do not repeat it. Otherwise show it as text and
   share the "View or tick in a browser" link. For rows or totals for your own work, call `query_list_items`.
+- To show the user their spaces, call `show_my_spaces`. If your host shows the view, do not repeat it.
 
 **Lists: card or text**
 - When the answer is items of a list, all of them or the ones with some value, show them with show_list_items and
